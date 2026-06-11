@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurante Vaca Preta · Sabores &amp; Gastronomia em São José dos Campos</title>
+<meta name="description" content="Peça pelo WhatsApp e receba quentinho. Aqui cada prato é feito na hora, com carinho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Spectral:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {--bg-0:#0f0c08; --bg-1:#19150f; --surface:rgba(234,203,164,.05); --surface-hover:rgba(234,203,164,.10); --border:rgba(234,203,164,.13); --border-hover:rgba(218,165,99,.6); --text-1:#f7f1ea; --text-2:#ccc3b7; --text-3:#938a7f; --grad:linear-gradient(135deg,#f2c791,#daa563 55%,#7f5929); --c-ink:#110d08; --b1:rgba(218,165,99,.26); --b2:rgba(234,203,164,.16); --b3:rgba(218,165,99,.30); --glow:rgba(218,165,99,.22); --radius:22px; --ease:cubic-bezier(.22,1,.36,1); }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg-0);color:var(--text-1);font-family:'Poppins',system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--border-hover);}
+  img{max-width:100%;display:block;} a{color:inherit;text-decoration:none;} button{font-family:inherit;cursor:pointer;}
+  h1,h2,h3{line-height:1.15;font-weight:700;letter-spacing:-.02em;}
+  .serif{font-family:'Spectral',serif;font-style:italic;font-weight:500;}
+  .container{width:min(1160px,92%);margin-inline:auto;}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .bg-fx{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;}
+  .blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;animation:drift 22s var(--ease) infinite alternate;}
+  .blob-1{width:520px;height:520px;background:var(--b1);top:-160px;left:-120px;}
+  .blob-2{width:460px;height:460px;background:var(--b2);top:30%;right:-160px;animation-delay:-7s;}
+  .blob-3{width:420px;height:420px;background:var(--b3);bottom:-140px;left:30%;animation-delay:-14s;}
+  @keyframes drift{0%{transform:translate(0,0) scale(1);}50%{transform:translate(70px,-50px) scale(1.12);}100%{transform:translate(-50px,60px) scale(.94);}}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+  .grid-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,black 30%,transparent 75%);}
+  #cursor-glow{position:fixed;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,transparent 65%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:opacity .4s;}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:99px;border:none;font-weight:600;font-size:1rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;}
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:var(--grad);color:var(--c-ink);box-shadow:0 8px 28px var(--glow);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 38px var(--glow);}
+  .btn-ghost{background:var(--surface);color:var(--text-1);border:1px solid var(--border);backdrop-filter:blur(8px);}
+  .btn-ghost:hover{transform:translateY(-3px);background:var(--surface-hover);border-color:var(--border-hover);}
+  .btn svg{transition:transform .25s var(--ease);} .btn:hover svg{transform:translateX(4px);}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;background:var(--surface);border:1px solid var(--border);font-size:.85rem;color:var(--text-2);backdrop-filter:blur(8px);margin-bottom:26px;}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--border-hover);box-shadow:0 0 12px var(--border-hover);animation:pulse 2.2s infinite;}
+  .hero-stats{display:flex;gap:40px;flex-wrap:wrap;} .stat .num{font-size:2rem;font-weight:800;} .stat .lbl{color:var(--text-3);font-size:.88rem;}
+  section{padding:110px 0;position:relative;}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 64px;}
+  .sec-head .kicker{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--border-hover);margin-bottom:14px;}
+  .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:16px;} .sec-head p{color:var(--text-2);}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s var(--ease),transform .7s var(--ease);} .reveal.in{opacity:1;transform:none;}
+  .svc{position:relative;padding:34px 28px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;}
+  .svc:hover{transform:translateY(-10px);border-color:var(--border-hover);box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 40px var(--glow);}
+  .svc::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--surface-hover),transparent 50%);opacity:0;transition:opacity .35s;pointer-events:none;} .svc:hover::before{opacity:1;}
+  .svc .icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--surface-hover),var(--b3));border:1px solid var(--border);margin-bottom:22px;color:var(--border-hover);transition:transform .35s var(--ease),box-shadow .35s;}
+  .svc:hover .icon{transform:scale(1.12) rotate(-6deg);box-shadow:0 8px 24px var(--glow);}
+  .svc h3{font-size:1.25rem;margin-bottom:10px;} .svc p{color:var(--text-2);font-size:.95rem;margin-bottom:18px;}
+  .svc .more{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:600;color:var(--border-hover);opacity:0;transform:translateX(-8px);transition:opacity .3s var(--ease),transform .3s var(--ease);} .svc:hover .more{opacity:1;transform:translateX(0);}
+  .tech-band{padding:40px 0;border-block:1px solid var(--border);overflow:hidden;}
+  .marquee{display:flex;gap:64px;width:max-content;animation:scroll-x 28s linear infinite;} .tech-band:hover .marquee{animation-play-state:paused;}
+  .marquee span{display:flex;align-items:center;gap:12px;color:var(--text-3);font-weight:600;font-size:1.05rem;white-space:nowrap;transition:color .3s;} .marquee span:hover{color:var(--text-1);} .marquee svg{color:var(--border-hover);}
+  @keyframes scroll-x{to{transform:translateX(-50%);}}
+  .result-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;border:1px solid var(--border);transition:transform .4s var(--ease),box-shadow .4s;}
+  .result-card:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 26px 60px rgba(0,0,0,.5);}
+  .result-card .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:3.4rem;transition:transform .6s var(--ease);} .result-card:hover .ph{transform:scale(1.08);}
+  .r1 .ph{background:linear-gradient(160deg,var(--bg-1),var(--surface-hover));} .r2 .ph{background:linear-gradient(160deg,var(--surface-hover),var(--b3));} .r3 .ph{background:linear-gradient(160deg,var(--bg-0),var(--bg-1));}
+  .result-card .overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.92));opacity:0;transform:translateY(14px);transition:opacity .35s var(--ease),transform .35s var(--ease);} .result-card:hover .overlay{opacity:1;transform:none;}
+  .overlay h3{font-size:1.15rem;margin-bottom:6px;} .overlay p{color:var(--text-2);font-size:.88rem;} .overlay .tag{position:absolute;top:20px;right:20px;padding:6px 14px;border-radius:99px;font-size:.75rem;font-weight:700;background:var(--grad);color:var(--c-ink);}
+  .quote{padding:32px 28px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);transition:transform .35s var(--ease),border-color .35s,background .35s;}
+  .quote:hover{transform:translateY(-8px) rotate(-.5deg);border-color:var(--border-hover);background:var(--surface-hover);}
+  .quote .stars{color:#f7c873;letter-spacing:3px;margin-bottom:16px;} .quote p{color:var(--text-2);font-size:.98rem;margin-bottom:22px;}
+  .quote .who{display:flex;align-items:center;gap:12px;} .quote .who .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;color:var(--c-ink);background:var(--grad);}
+  .quote .who b{display:block;font-size:.95rem;} .quote .who span{color:var(--text-3);font-size:.8rem;}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .gallery .gimg{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.3);}
+  .gallery .gimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease);}
+  .gallery .gimg:hover img{transform:scale(1.08);}
+  @media (max-width:900px){.gallery{grid-template-columns:1fr 1fr;}}
+  .cta-wrap{position:relative;border-radius:calc(var(--radius) + 12px);overflow:hidden;padding:80px 40px;text-align:center;background:linear-gradient(160deg,var(--surface-hover),var(--surface));border:1px solid var(--border);}
+  .cta-wrap::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);top:-300px;left:50%;transform:translateX(-50%);animation:pulse 5s ease-in-out infinite;}
+  .cta-wrap h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:16px;position:relative;} .cta-wrap p{color:var(--text-2);max-width:480px;margin:0 auto 36px;position:relative;}
+  footer{border-top:1px solid var(--border);padding:48px 0 36px;} .foot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;} .logo-mark{width:38px;height:38px;border-radius:calc(var(--radius) * .55);display:grid;place-items:center;background:var(--grad);color:var(--c-ink);font-weight:800;font-size:1rem;box-shadow:0 4px 18px var(--glow);transition:transform .3s var(--ease);} .logo:hover .logo-mark{transform:rotate(-8deg) scale(1.08);}
+  .copy{color:var(--text-3);font-size:.85rem;}
+  .wa-btn{position:fixed;right:24px;bottom:24px;z-index:90;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .3s var(--ease);} .wa-btn:hover{transform:scale(1.12) rotate(8deg);} .wa-btn svg{width:30px;height:30px;color:#fff;}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;} html{scroll-behavior:auto;} .reveal{opacity:1;transform:none;}}
+
+  .announce{background:linear-gradient(90deg,var(--surface-hover),var(--surface));border-bottom:1px solid var(--border);text-align:center;padding:10px 16px;font-size:.86rem;color:var(--text-2);}
+  .shead{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(18px);background:rgba(8,6,4,.55);}
+  .shead .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+  .shead .nav-links{display:flex;gap:6px;}
+  .shead .nav-links a{padding:9px 16px;border-radius:99px;color:var(--text-2);font-weight:500;font-size:.95rem;transition:color .25s,background .25s;}
+  .shead .nav-links a:hover{color:var(--text-1);background:var(--surface-hover);}
+  .hero-saas{padding:90px 0 70px;text-align:center;position:relative;}
+  .hero-saas .gridbg{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse 60% 55% at 50% 30%,#000,transparent 72%);opacity:.5;}
+  .hero-saas h1{font-size:clamp(2.6rem,6.5vw,4.8rem);max-width:17ch;margin:0 auto 22px;}
+  .hero-saas .lead{font-size:1.18rem;color:var(--text-2);max-width:600px;margin:0 auto 34px;}
+  .hero-saas .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:60px;}
+  .mock{max-width:880px;margin:0 auto;border:1px solid var(--border);border-radius:calc(var(--radius) + 6px);background:linear-gradient(160deg,var(--surface-hover),var(--surface));box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 60px var(--glow);overflow:hidden;text-align:left;}
+  .mock .bar{display:flex;gap:8px;padding:14px 18px;border-bottom:1px solid var(--border);}
+  .mock .bar i{width:11px;height:11px;border-radius:50%;background:var(--text-3);opacity:.5;}
+  .mock .mbody{padding:24px;}
+  .mbody .gc-row{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-radius:12px;background:var(--surface);margin-bottom:10px;}
+  .mbody .gc-row .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--surface-hover);color:var(--border-hover);}
+  .mbody .gc-row .tx{flex:1;margin-left:12px;} .mbody .gc-row .tx b{display:block;font-size:.95rem;} .mbody .gc-row .tx span{color:var(--text-3);font-size:.8rem;}
+  .mbody .gc-row .ok{color:var(--border-hover);font-size:.8rem;font-weight:600;}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:44px;}
+  .feat.rev .feat-tx{order:2;}
+  .feat-ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--surface-hover),var(--b3));border:1px solid var(--border);color:var(--border-hover);margin-bottom:16px;}
+  .feat-tx h3{font-size:1.5rem;margin-bottom:10px;} .feat-tx p{color:var(--text-2);}
+  .feat-vis{aspect-ratio:16/11;border-radius:var(--radius);border:1px solid var(--border);background:radial-gradient(120% 120% at 30% 20%,var(--b1),transparent 60%),linear-gradient(160deg,var(--surface-hover),var(--surface));box-shadow:0 20px 50px rgba(0,0,0,.4);position:relative;overflow:hidden;}
+  .feat-vis::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 80%,var(--glow),transparent 55%);}
+  .stats-band{display:flex;justify-content:space-around;flex-wrap:wrap;gap:28px;padding:46px 40px;border-radius:calc(var(--radius) + 6px);background:linear-gradient(160deg,var(--surface-hover),var(--surface));border:1px solid var(--border);text-align:center;}
+  .stats-band .stat .num{font-size:2.6rem;}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media (max-width:900px){.shead .nav-links{display:none;}.feat{grid-template-columns:1fr;}.feat.rev .feat-tx{order:0;}.quotes{grid-template-columns:1fr;}section{padding:70px 0;}}
+
+</style>
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+  <div class="grid-fx" aria-hidden="true"></div>
+  
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <div class="layout-saas">
+  <div class="announce">🚀 <b>Restaurante Vaca Preta</b> · Delivery rápido</div>
+  <header class="shead"><div class="container nav">
+    <a href="#" class="logo"><span class="logo-mark">RV</span>Restaurante Vaca Preta</a>
+    <nav class="nav-links"><a href="#servicos">Serviços</a><a href="#numeros">Números</a><a href="#depoimentos">Depoimentos</a></nav>
+    <a class="btn btn-primary" href="https://wa.me/551239229930?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener" style="padding:11px 22px;font-size:.92rem;">Fazer meu pedido</a>
+  </div></header>
+  <section class="hero-saas"><div class="gridbg" aria-hidden="true"></div><div class="container">
+    <span class="badge"><span class="dot"></span> Sabores &amp; Gastronomia · São José dos Campos</span>
+    <h1>O sabor que você <span class="grad-text">ama</span> <span class="serif">na sua porta.</span></h1>
+    <p class="lead">Peça pelo WhatsApp e receba quentinho. Aqui cada prato é feito na hora, com carinho.</p>
+    <div class="hero-ctas"><a class="btn btn-primary" href="https://wa.me/551239229930?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Fazer meu pedido <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="#servicos">Conhecer mais</a></div>
+    <div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="mbody">
+          <div class="gc-row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="tx"><b>Opções pra todos</b><span>veganas e vegetarianas</span></span>
+            <span class="ok">No cardápio</span></div>
+
+          <div class="gc-row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="tx"><b>Delivery próprio</b><span>quentinho na sua porta</span></span>
+            <span class="ok">Rápido</span></div>
+
+          <div class="gc-row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="tx"><b>Receitas autorais</b><span>o tempero da casa</span></span>
+            <span class="ok">Exclusivo</span></div></div></div>
+  </div></section>
+  <div class="tech-band" id="tecnologia"><div class="marquee"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg> Ingredientes Selecionados</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg> Receitas Autorais</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg> Na Brasa</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg> Delivery Próprio</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg> Opções Veganas</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg> Feito na Hora</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg> Ingredientes Selecionados</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg> Receitas Autorais</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg> Na Brasa</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg> Delivery Próprio</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg> Opções Veganas</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg> Feito na Hora</span></div></div>
+  <section id="servicos"><div class="container">
+    <div class="sec-head reveal"><span class="kicker">O que oferecemos</span><h2>Feito na hora, <span class="grad-text">do jeito</span> <span class="serif">que você ama</span></h2></div>
+    
+        <div class="feat reveal">
+          <div class="feat-tx"><div class="feat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+            <h3>Café &amp; Lanches</h3><p>Aquele cafézinho e os salgados fresquinhos do dia.</p></div>
+          <div class="feat-vis" aria-hidden="true"></div>
+        </div>
+
+        <div class="feat reveal rev">
+          <div class="feat-tx"><div class="feat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.6 5.6 0 0 1 12 6.3 5.6 5.6 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></div>
+            <h3>Encomendas &amp; Eventos</h3><p>Encomende pra festas e eventos com antecedência.</p></div>
+          <div class="feat-vis" aria-hidden="true"></div>
+        </div>
+
+        <div class="feat reveal">
+          <div class="feat-tx"><div class="feat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a2 2 0 0 1 0 4h-2M6 2v2M10 1v3M14 2v2"/></svg></div>
+            <h3>Bebidas &amp; Drinks</h3><p>Sucos naturais, drinks e aquela bebida pra acompanhar.</p></div>
+          <div class="feat-vis" aria-hidden="true"></div>
+        </div>
+
+        <div class="feat reveal rev">
+          <div class="feat-tx"><div class="feat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></div>
+            <h3>Sobremesas</h3><p>O final doce perfeito pra sua refeição.</p></div>
+          <div class="feat-vis" aria-hidden="true"></div>
+        </div>
+  </div></section>
+  
+  <section id="galeria"><div class="container"><div class="sec-head reveal"><span class="kicker">Galeria</span><h2>Um pouco do nosso <span class="serif grad-text">espaço</span></h2></div><div class="gallery"><div class="gimg reveal"><img loading="lazy" src="fotos/foto-1.jpg" alt="Foto do estabelecimento"></div><div class="gimg reveal"><img loading="lazy" src="fotos/foto-2.jpg" alt="Foto do estabelecimento"></div><div class="gimg reveal"><img loading="lazy" src="fotos/foto-3.jpg" alt="Foto do estabelecimento"></div><div class="gimg reveal"><img loading="lazy" src="fotos/foto-4.jpg" alt="Foto do estabelecimento"></div></div></div></section>
+  <section id="numeros"><div class="container"><div class="stats-band reveal"><div class="stat"><div class="num grad-text" data-count="12">0</div><div class="lbl">anos de história</div></div>
+        <div class="stat"><div class="num grad-text" data-count="30">0</div><div class="lbl">min de entrega</div></div>
+        <div class="stat"><div class="num grad-text" data-count="5">0</div><div class="lbl">avaliação média</div></div></div></div></section>
+  <section id="depoimentos"><div class="container">
+    <div class="sec-head reveal"><span class="kicker">Depoimentos</span><h2>Quem conhece, <span class="serif grad-text">recomenda</span></h2></div>
+    <div class="quotes">
+        <article class="quote q1 reveal">
+          <div class="stars" aria-label="5 estrelas">★★★★★</div>
+          <p>"Atendimento nota 10 e comida que abraça. Recomendo demais."</p>
+          <div class="who"><span class="av">SR</span>
+            <div><b>Sofia R.</b><span>Cliente fiel</span></div></div>
+        </article>
+
+        <article class="quote q2 reveal" style="transition-delay:0.08s">
+          <div class="stars" aria-label="5 estrelas">★★★★★</div>
+          <p>"Ambiente gostoso e sabor que faz a gente voltar sempre."</p>
+          <div class="who"><span class="av">BM</span>
+            <div><b>Beatriz M.</b><span>Salão</span></div></div>
+        </article>
+
+        <article class="quote q3 reveal" style="transition-delay:0.16s">
+          <div class="stars" aria-label="5 estrelas">★★★★★</div>
+          <p>"O melhor delivery que já pedi em São José. Viciei!"</p>
+          <div class="who"><span class="av">TN</span>
+            <div><b>Thiago N.</b><span>Delivery</span></div></div>
+        </article></div>
+  </div></section>
+  
+  <section id="agendar" style="padding-top:40px;"><div class="container">
+    <div class="cta-wrap reveal">
+      <h2>Vamos <span class="grad-text">começar</span><span class="serif">?</span></h2>
+      <p>Fale com a gente agora pelo WhatsApp e dê o primeiro passo.</p>
+      <a class="btn btn-primary" href="https://wa.me/551239229930?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener" style="position:relative;">Fazer meu pedido <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p style="margin-top:28px;color:var(--text-2)">📍 Rodovia dos Tamoios, 1112</p><p style="color:var(--text-3);margin-top:6px">📞 +55 12 3922 9930</p>
+    </div>
+  </div></section>
+
+  <footer><div class="container foot"><a href="#" class="logo"><span class="logo-mark" style="width:32px;height:32px;font-size:.85rem;">RV</span>Restaurante Vaca Preta</a><div class="copy">© 2026 Restaurante Vaca Preta · São José dos Campos - SP · Site de demonstração</div></div></footer>
+  </div>
+
+  
+  <a class="wa-btn" href="https://wa.me/551239229930?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.83 9.83 0 0 1-1.51-5.26c0-5.44 4.43-9.86 9.89-9.86a9.8 9.8 0 0 1 6.99 2.9 9.8 9.8 0 0 1 2.89 6.98c0 5.44-4.43 9.87-9.88 9.87zm8.41-18.28A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
+  <script>
+  const header=document.getElementById('header');
+  if(header) addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>30),{passive:true});
+  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const glow=document.getElementById('cursor-glow');
+  if(glow&&!reduceMotion&&matchMedia('(pointer: fine)').matches){
+    addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';},{passive:true});
+  } else if(glow){ glow.style.display='none'; }
+  const tilt=document.getElementById('tilt-card');
+  if(tilt&&!reduceMotion){
+    tilt.addEventListener('mousemove',e=>{const r=tilt.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      tilt.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*12}deg)`;tilt.style.setProperty('--mx',x*100+'%');tilt.style.setProperty('--my',y*100+'%');});
+    tilt.addEventListener('mouseleave',()=>{tilt.style.transform='rotateY(0) rotateX(0)';});
+  }
+  document.querySelectorAll('.svc').forEach(card=>{card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',((e.clientX-r.left)/r.width)*100+'%');card.style.setProperty('--my',((e.clientY-r.top)/r.height)*100+'%');});});
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const cio=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;cio.unobserve(en.target);
+    const el=en.target,target=+el.dataset.count,suffix=target>=100?'+':'';if(reduceMotion){el.textContent=target+suffix;return;}
+    const t0=performance.now(),dur=1400;(function tick(now){const p=Math.min((now-t0)/dur,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3)))+(p===1?suffix:'');if(p<1)requestAnimationFrame(tick);})(t0);});},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>
